@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini WhatsApp Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="Gemini Bot" class="profile-pic" />
+      <div class="header-info">
+        <h3>chat bro 🤖</h3>
+        <p class="status">online</p>
+      </div>
+    </div>
+
+    <div id="chat" class="chat-box"></div>
+
+    <form id="input-form">
+      <input type="text" id="user-input" placeholder="Type a message..." required />
+      <button type="submit">
+        <img src="https://cdn-icons-png.flaticon.com/512/724/724715.png" alt="Send" />
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const chatDiv = document.getElementById('chat');
+    const form = document.getElementById('input-form');
+    const input = document.getElementById('user-input');
+
+    const GEMINI_API_URL =
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+    const API_KEY = 'AIzaSyBW2w0HlM8ciYkjLJ2Oy45i3e1MNpqLB8o'; // ⚠️ Replace with your Gemini API key
+
+    async function sendMessageToGemini(message) {
+      const payload = {
+        contents: [
+          {
+            parts: [
+              {
+                text:
+                  'You are a friendly, casual assistant. Reply like a WhatsApp friend in Hindi, short and natural.',
+              },
+            ],
+          },
+          { role: 'user', parts: [{ text: message }] },
+        ],
+      };
+
+      const res = await fetch(`${GEMINI_API_URL}?key=${API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) throw new Error('Failed to get Gemini response');
+      const data = await res.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || 'कोई जवाब नहीं मिला।';
+    }
+
+    function appendMessage(role, text) {
+      const msg = document.createElement('div');
+      msg.classList.add('message', role);
+      msg.innerHTML = `<p>${text}</p>`;
+      chatDiv.appendChild(msg);
+      chatDiv.scrollTop = chatDiv.scrollHeight;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userText = input.value.trim();
+      if (!userText) return;
+      appendMessage('user', userText);
+      input.value = '';
+      appendMessage('bot', 'Typing...');
+      try {
+        const reply = await sendMessageToGemini(userText);
+        const typing = chatDiv.querySelector('.bot:last-child p');
+        if (typing) typing.textContent = reply;
+      } catch (err) {
+        const typing = chatDiv.querySelector('.bot:last-child p');
+        if (typing) typing.textContent = '⚠️ Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

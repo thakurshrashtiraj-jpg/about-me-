@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #242e43;
+      --accent: #38bdf8;
+      --secondary: #9333ea;
+      --glass: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #041d8d, #090e19 60%, #1e293b 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 1000;
+    }
+
+    header h1 {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 120px 80px;
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    #hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    #hero h2 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    #hero h3 {
+      font-size: 1.6rem;
+      color: #94a3b8;
+      height: 30px;
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(147, 51, 234, 0.5);
+    }
+
+    /* About */
+    #about {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    #about img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h2 {
+      color: var(--accent);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    /* Skills */
+    #skills {
+      text-align: center;
+    }
+
+    #skills h2 {
+      color: var(--accent);
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .skill-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-card {
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: var(--shadow);
+      transition: 0.4s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+    }
+
+    .skill-card h3 {
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    /*education*/
+     #education {
+      text-align: center;
+    }
+
+    #education h2 {
+      color: var(--accent);
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .education {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .education {
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: var(--shadow);
+      transition: 0.4s;
+    }
+
+    .education {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+    }
+
+    .education h3 {
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+
+    /*projects*/
+    #projects {
+      text-align: center;
+    }
+
+    #projects h2 {
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .projects a {
+      display: inline-block;
+      margin: 8px;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      padding: 12px 20px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .projects {
+      transform: scale(1.05);
+    }
+
+
+    /* Contact */
+    #contact {
+      text-align: center;
+    }
+
+    #contact h2 {
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin: 8px;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      padding: 12px 20px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .contact-links a:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      background: rgba(15,23,42,0.8);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 1s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 8px;
+        padding: 15px 20px;
+      }
+
+      #about {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      section {
+        padding: 100px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MY INFORMATION</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="form.html">Contact</a>
+
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h2>Hi, I'm Shrashtiraj Thakur 👋</h2>
+    <h3 id="typing"></h3>
+    <button class="btn" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">
+      Contact Me
+    </button>
+  </section>
+
+  <section id="about">
+    <img src="WhatsApp Image 2025-10-10 at 10.13.57 AM.jpeg" alt="Profile Photo" />
+    <div class="about-text reveal">
+      <h2>About Me</h2>
+      <p>
+        Hi! I'm Shrashtiraj Thakur, an AIML (Artificial Intelligence and Machine Learning) student with a strong interest in technology and innovation. I’m passionate about creating intelligent solutions that make life easier and smarter. Currently, I’m exploring the world of web and mobile app development to combine AI with real-world applications.
+
+        I enjoy learning new tools, experimenting with projects, and building applications that solve real problems. My goal is to become a skilled AI engineer who can bridge the gap between artificial intelligence and user-friendly software.
+
+        When I am not coding, I love exploring new technologies, improving my skills, and contributing to projects that challenge my creativity.
+      </p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>My education</h2>
+    <div class="education">
+      <div class="education">
+        <h3>10th class</h3>
+        <p>year in 2022</p>
+      </div>
+      <div class="education">
+        <h3>12th class</h3>
+        <p>year in 2024</p>
+      </div>
+      <div class="education">
+        <h3>AI/ML runing</h3>
+        <p>runing in patel college</p>
+      </div>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skill-container">
+      <div class="skill-card reveal">
+        <h3>💻 Frontend</h3>
+        <p>HTML, CSS, JavaScript</p>
+      </div>
+      <div class="skill-card reveal">
+        <h3>⚙️ Backend</h3>
+        <p>Python, Flask, APIs</p>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🧠 AI/ML</h3>
+        <p>TensorFlow, OpenAI, Gemini API</p>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🎨 Design</h3>
+        <p>UI/UX, Figma</p>
+      </div>
+    </div>
+  </section>
+
+   <section id="projects">
+    <h2>projects</h2>
+    <div class="projects">
+      <a href="https://huggingface.co/spaces/thakurshrashtiraj123456789/imgbot">📧 huggingface</a>
+      <a href="http://127.0.0.1:5500/gamini.html">💬chatbot</a>
+      <a href="http://127.0.0.1:5500/t.html">AI modal build app</a>
+      <a href="http://127.0.0.1:5500/gemini2.html">WhatsApp bot</a>
+    </div>
+  </section>
+
+
+  <section id="contact">
+    <h2>Let's Connect</h2>
+    <div class="contact-links reveal">
+      <a href="https://huggingface.co/spaces/thakurshrashtiraj123456789/imgbot">📧 huggingface</a>
+      <a href="https://github.com/yourgithub" target="_blank">💻 GitHub</a>
+      <a href="https://www.linkedin.com/in/shrashtiraj-thakur-thakur-a6849a376" target="_blank">🔗 LinkedIn</a>
+      <p>Email: <a href="mailto:raj@example.com">thakurshrashtiraj@gmail.com</a></p>
+      <p>Location: sehore, India</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 shrashtiRaj thakur| Built with 💙 using HTML, CSS & JS
+  </footer>
+
+  <script>
+    // Typing effect
+    const texts = ["Web Developer", "AI/ML Student", "Creative Coder", "Tech Explorer"];
+    let i = 0, j = 0, current = "", isDeleting = false;
+    const typing = document.getElementById("typing");
+
+    function typeEffect() {
+      if (i < texts.length) {
+        if (!isDeleting && j <= texts[i].length) {
+          current = texts[i].substring(0, j++);
+        } else if (isDeleting && j >= 0) {
+          current = texts[i].substring(0, j--);
+        }
+        typing.textContent = current;
+        if (j === texts[i].length) { isDeleting = true; setTimeout(typeEffect, 5000); }
+        else if (isDeleting && j === 0) { isDeleting = false; i = (i + 1) % texts.length; }
+        setTimeout(typeEffect, isDeleting ? 500 : 900);
+      }
+    }
+    typeEffect();
+
+    // Scroll reveal animation
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher - कक्षा 1 से 10 तक</title>
+    <link rel="stylesheet" href="ai-teacher-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 AI Teacher</h1>
+            <p class="subtitle">कक्षा 1 से 10 तक के सभी विषय | Class 1 to 10 All Subjects</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Language Selection -->
+            <div class="section language-section">
+                <h2>भाषा चुनें / Select Language</h2>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="selectLanguage('hindi')">हिंदी</button>
+                    <button class="btn btn-primary" onclick="selectLanguage('english')">English</button>
+                </div>
+                <p class="selected-info" id="languageInfo"></p>
+            </div>
+
+            <!-- Class Selection -->
+            <div class="section class-section">
+                <h2 id="classTitle">कक्षा चुनें / Select Class</h2>
+                <div class="button-grid">
+                    <button class="btn btn-class" onclick="selectClass(1)">कक्षा 1 / Class 1</button>
+                    <button class="btn btn-class" onclick="selectClass(2)">कक्षा 2 / Class 2</button>
+                    <button class="btn btn-class" onclick="selectClass(3)">कक्षा 3 / Class 3</button>
+                    <button class="btn btn-class" onclick="selectClass(4)">कक्षा 4 / Class 4</button>
+                    <button class="btn btn-class" onclick="selectClass(5)">कक्षा 5 / Class 5</button>
+                    <button class="btn btn-class" onclick="selectClass(6)">कक्षा 6 / Class 6</button>
+                    <button class="btn btn-class" onclick="selectClass(7)">कक्षा 7 / Class 7</button>
+                    <button class="btn btn-class" onclick="selectClass(8)">कक्षा 8 / Class 8</button>
+                    <button class="btn btn-class" onclick="selectClass(9)">कक्षा 9 / Class 9</button>
+                    <button class="btn btn-class" onclick="selectClass(10)">कक्षा 10 / Class 10</button>
+                </div>
+                <p class="selected-info" id="classInfo"></p>
+            </div>
+
+            <!-- Subject Selection -->
+            <div class="section subject-section" id="subjectSection" style="display: none;">
+                <h2 id="subjectTitle">विषय चुनें / Select Subject</h2>
+                <div class="button-grid" id="subjectButtons"></div>
+                <p class="selected-info" id="subjectInfo"></p>
+            </div>
+
+            <!-- Learning Area -->
+            <div class="section learning-section" id="learningSection" style="display: none;">
+                <h2 id="learningTitle">पढ़ाई शुरू करें / Start Learning</h2>
+                
+                <div class="learning-content">
+                    <div class="pdf-section">
+                        <h3 id="pdfTitle">📚 PDF संसाधन / PDF Resources</h3>
+                        <div id="pdfList" class="pdf-list"></div>
+                    </div>
+
+                    <div class="chat-section">
+                        <h3 id="chatTitle">💬 AI Teacher से पूछें / Ask AI Teacher</h3>
+                        <div id="chatBox" class="chat-box"></div>
+                        <div class="input-group">
+                            <input type="text" id="questionInput" placeholder="अपना सवाल यहाँ लिखें / Type your question here..." />
+                            <button class="btn btn-send" onclick="askQuestion()">भेजें / Send</button>
+                        </div>
+                    </div>
+
+                    <div class="topic-section">
+                        <h3 id="topicTitle">📖 विषय सामग्री / Topic Content</h3>
+                        <div id="topicContent" class="topic-content"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="resetSelection()">नया चयन करें / New Selection</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 AI Teacher - सभी अधिकार सुरक्षित / All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="ai-teacher-script.js"></script>
+</body>
+</html>
